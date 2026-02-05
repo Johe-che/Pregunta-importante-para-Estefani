@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Pregunta Más Importante 💍</title>
+    <style>
+        /* ======= ESTILOS SIMPLIFICADOS ======= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Fondo simple */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(76, 175, 80, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(244, 67, 54, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Foto con texto */
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: #fff;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cambiado de 'contain' a 'cover' para mejor visualización */
+            background: white;
+        }
+
+        .photo-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            z-index: 2;
+        }
+
+        .photo-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .photo-text p {
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+
+        /* Pregunta principal */
+        .question {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Contenedor de botones */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            position: relative;
+            margin-top: 20px;
+            min-height: 120px;
+            flex-wrap: wrap;
+        }
+
+        /* Botón SI - VERDE (NO CRECE, solo cambia texto) */
+        .btn-yes {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+            z-index: 20;
+            position: relative;
+            min-width: 150px;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.6);
+            background: linear-gradient(135deg, #66BB6A, #388E3C);
+        }
+
+        .btn-yes:active {
+            transform: translateY(0);
+        }
+
+        /* Botón NO - ROJO (Fase 1: primeros 3 clicks) */
+        .btn-no {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #F44336, #C62828);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+            z-index: 19;
+            position: relative;
+            min-width: 150px;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(244, 67, 54, 0.6);
+        }
+
+        /* Estados del botón NO para Fase 1 */
+        .btn-no.small {
+            transform: scale(0.8);
+            padding: 15px 40px;
+            font-size: 1.5rem;
+        }
+
+        .btn-no.smaller {
+            transform: scale(0.6);
+            padding: 10px 30px;
+            font-size: 1.2rem;
+        }
+
+        .btn-no.tiny {
+            transform: scale(0.4);
+            padding: 5px 20px;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Botón NO móvil (Fase 2: clicks 4-10) */
+        .btn-no-mobile {
+            padding: 15px 40px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FF5722, #D84315);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 87, 34, 0.5);
+            position: fixed;
+            min-width: 140px;
+            animation: mobileAppear 0.4s ease-out;
+            z-index: 50;
+            transition: transform 0.4s ease;
+        }
+
+        @keyframes mobileAppear {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Botón NO loco (Fase 3: clicks 11+) - NO DESAPARECE SOLO */
+        .btn-no-crazy {
+            padding: 12px 35px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            min-width: 120px;
+            animation: crazyAppear 0.3s ease-out;
+            z-index: 40;
+            /* NO TIENE animation de desaparecer */
+        }
+
+        @keyframes crazyAppear {
+            0% { 
+                transform: scale(0) rotate(-180deg); 
+                opacity: 0; 
+            }
+            100% { 
+                transform: scale(1) rotate(0); 
+                opacity: 1; 
+            }
+        }
+
+        /* Respuesta SI */
+        .response-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .response-container.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .response-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+        }
+
+        @keyframes popIn {
+            to { transform: scale(1); }
+        }
+
+        .response-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 5px solid #4CAF50;
+            background: white;
+        }
+
+        .response-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cambiado a cover para fotos */
+        }
+
+        .response-text h2 {
+            font-size: 2.5rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .response-text p {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-size: 1.3rem;
+            color: #F44336;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            transition: all 0.5s ease;
+            min-height: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .photo-frame {
+                height: 250px;
+            }
+            
+            .photo-text h1 {
+                font-size: 2rem;
+            }
+            
+            .photo-text p {
+                font-size: 1rem;
+            }
+            
+            .question {
+                font-size: 1.7rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .btn-yes, .btn-no {
+                width: 80%;
+                max-width: 300px;
+            }
+            
+            .btn-no-mobile, .btn-no-crazy {
+                font-size: 1.3rem;
+                padding: 10px 25px;
+            }
+            
+            .response-content {
+                padding: 30px 20px;
+            }
+            
+            .response-text h2 {
+                font-size: 2rem;
+            }
+            
+            .response-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-frame {
+                height: 200px;
+            }
+            
+            .photo-text h1 {
+                font-size: 1.7rem;
+            }
+            
+            .photo-text p {
+                font-size: 0.9rem;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+            }
+            
+            .btn-yes, .btn-no {
+                font-size: 1.5rem;
+                padding: 15px 30px;
+            }
+            
+            .btn-no-mobile, .btn-no-crazy {
+                font-size: 1.1rem;
+                padding: 8px 20px;
+            }
+            
+            .response-text h2 {
+                font-size: 1.8rem;
+            }
+            
+            .response-text p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2107/2107845.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Fondo simple -->
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <!-- Foto con texto -->
+        <div class="photo-frame">
+            <!-- PON TU FOTO PRINCIPAL AQUÍ (JPG/JPEG) -->
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Nuestra Foto" id="mainPhoto">
+            <div class="photo-text">
+                <h1>Estefani, Mi Amor</h1>
+                <p>Después de todo este tiempo juntos, te tengo una pregunta...</p>
+            </div>
+        </div>
+
+        <!-- Pregunta principal -->
+        <div class="question">
+            ¿Quieres vivir toda tu vida conmigo? 💍
+        </div>
+
+        <!-- Contenedor de botones -->
+        <div class="buttons-container">
+            <button class="btn-yes" id="yesButton">
+                ¡SÍ! 💖
+            </button>
+            <button class="btn-no" id="noButton">
+                <span id="noButtonText">No 😢</span>
+            </button>
+        </div>
+
+        <!-- Mensaje pequeño -->
+        <div class="footer" id="footerMessage">
+            Elige con el corazón... pero elige SÍ 😉
+        </div>
+    </div>
+
+    <!-- Respuesta SI -->
+    <div class="response-container" id="responseContainer">
+        <div class="response-content">
+            <div class="response-image">
+                <!-- PON TU FOTO FELIZ AQUÍ (JPG/JPEG) -->
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-1.2.1&auto=format&fit=crop&w-800&q=80" alt="¡Sí acepto!" id="happyPhoto">
+            </div>
+            <div class="response-text">
+                <h2>¡SÍ ACEPTO! 💍</h2>
+                <p>
+                    Mi amor, no hay palabras para expresar la felicidad que siento, 
+                    desde que te conocí mi vida tiene un sentido hermoso, 
+                    eres mi alegría, mi paz y mi razón para sonreír cada día.
+                </p>
+                <p>
+                    Prometo amarte, cuidarte y respetarte todos los días de mi vida. 
+                    Juntos construiremos un futuro lleno de amor y momentos inolvidables.
+                </p>
+                <p class="signature">Con todo mi amor 💖</p>
+                <p class="signature"; margin-top: 15px;">
+                    Siempre tuyo, siempre mía, siempre nuestros... 💖
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // 💍 CONFIGURACIÓN
+        // ============================================
+        const CONFIG = {
+            nombre: "Estefani",
+            tuNombre: "Alan",
+            aniversario: "28/05/2019",
+            
+            // ============================================
+            // 📸 REEMPLAZA ESTOS ENLACES CON TUS FOTOS
+            // ============================================
+            
+            // FOTO PRINCIPAL (JPG/JPEG/PNG)
+            // OPCIÓN 1: Si usas Google Drive, convierte el enlace:
+            // https://drive.google.com/file/d/ID_DEL_ARCHIVO/view?usp=sharing
+            // A: https://drive.google.com/uc?export=view&id=ID_DEL_ARCHIVO
+            pngPrincipal: "https://i.ibb.co/bRJPvTCR/Picsart-26-02-03-23-17-12-925.png",
+            
+            // FOTO FELIZ (JPG/JPEG/PNG)
+            pngFeliz: "https://i.ibb.co/ZptVxCxk/1767898387946.png",
+            
+            // ============================================
+            // FIN DE CONFIGURACIÓN DE FOTOS
+            // ============================================
+            
+            // Mensajes para cada fase
+            mensajesFase1: [
+                "No 😢",
+                "¿Estás segura? 💔",
+                "¿Ya no me amas?",
+                "¿Por qué? 😭",
+                "¡Piénsalo! 🥺",
+                "Mira mis ojitos 👀"
+            ],
+            
+            mensajesFase2: [
+                "¡No me atraparás! 🏃‍♂️",
+                "Soy rápido ⚡",
+                "Aquí no, allá sí 🎯",
+                "¡Te esquivo! 💨",
+                "Corre que te alcanzo 🐇",
+                "¡Soy escurridizo! 🐙",
+                "No tan fácil 😎",
+                "¡Inténtalo de nuevo! 🔄"
+            ],
+            
+            mensajesFase3: [
+                "¡Ja ja ja! 😂",
+                "¡Somos muchos! 👥",
+                "¿Cuál es el real? 🤔",
+                "¡Persistencia total! 💪",
+                "¡Invencibles! 🛡️",
+                "¡No nos rendimos! 🚩",
+                "¡Aquí estamos! 📍",
+                "¡Por todos lados! 🌍",
+                "¿Ya te confundes? 😵",
+                "¡Somos un ejército! ⚔️",
+                "¡La rebelión crece! 📈",
+                "¡No podrás con todos! 🦸‍♂️",
+                "¡Mira cuántos somos! 🔢",
+                "¡La locura comienza! 🎪",
+                "¡JAJAJAJAJA! 🤣",
+                "¡Soy imparable! 🚀",
+                "¡Otro más por aquí! 👋",
+                "¡Y otro por allá! 👈",
+                "¡Siempre hay más! 🔄",
+                "¡Nunca terminamos! ♾️"
+            ],
+            
+            // Textos para el botón SÍ (NO CRECE, solo cambia texto)
+            mensajesSi: [
+                "¡SÍ! 💖",                         // Click 0
+                "¡SÍ por favor! 💕",               // Click 4+
+                "¡Por favor, SÍ! 💖",              // Click 8+
+                "¡Te amo mucho! 💝",               // Click 12+
+                "¡Eres mi todo! 💘",               // Click 16+
+                "¡Mi vida eres tú! ✨",            // Click 20+
+                "¡El destino nos une! 🌟",         // Click 24+
+                "¡Para siempre contigo! 💍",       // Click 28+
+                "¡SÍ o SÍ! 💘",                    // Click 32+
+                "¡ELÍGEME! 💖"                     // Click 36+
+            ]
+        };
+
+        // ============================================
+        // 🎮 VARIABLES
+        // ============================================
+        const yesButton = document.getElementById('yesButton');
+        const noButton = document.getElementById('noButton');
+        const noButtonText = document.getElementById('noButtonText');
+        const responseContainer = document.getElementById('responseContainer');
+        const mainPhoto = document.getElementById('mainPhoto');
+        const happyPhoto = document.getElementById('happyPhoto');
+        const footerMessage = document.getElementById('footerMessage');
+        
+        let noClickCount = 0;
+        let currentPhase = 1; // 1, 2 o 3
+        let hasYesBeenClicked = false;
+        let mobileNoButton = null; // Para fase 2
+        let crazyButtons = []; // Para fase 3 - SE QUEDAN HASTA QUE LOS PRESIONES
+        let siMessageIndex = 0;
+
+        // ============================================
+        // 🚀 INICIALIZACIÓN
+        // ============================================
+        function init() {
+            // Aplicar configuración - IMPORTANTE: Cambia estos enlaces
+            mainPhoto.src = CONFIG.pngPrincipal;
+            happyPhoto.src = CONFIG.pngFeliz;
+            
+            // Event listeners
+            yesButton.addEventListener('click', handleYesClick);
+            noButton.addEventListener('click', handleNoClick);
+            
+            // Configurar botón NO
+            noButton.style.transition = 'all 0.3s ease';
+        }
+
+        // ============================================
+        // 💚 BOTÓN SÍ (SOLO CAMBIA TEXTO, NO CRECE)
+        // ============================================
+        function handleYesClick() {
+            if (hasYesBeenClicked) return;
+            
+            hasYesBeenClicked = true;
+            showResponse();
+            
+            // Limpiar todos los botones
+            clearAllButtons();
+        }
+
+        function showResponse() {
+            responseContainer.classList.add('show');
+            playCelebrationSound();
+            yesButton.style.pointerEvents = 'none';
+            clearAllButtons();
+        }
+
+        // ============================================
+        // ❤️ MANEJADOR PRINCIPAL DEL BOTÓN NO
+        // ============================================
+        function handleNoClick(event) {
+            if (hasYesBeenClicked) return;
+            
+            event.stopPropagation();
+            
+            noClickCount++;
+            
+            // Determinar fase actual
+            if (noClickCount <= 3) {
+                currentPhase = 1;
+            } else if (noClickCount <= 10) {
+                currentPhase = 2;
+            } else {
+                currentPhase = 3;
+            }
+            
+            // Ejecutar lógica según la fase
+            switch(currentPhase) {
+                case 1:
+                    handlePhase1();
+                    break;
+                case 2:
+                    handlePhase2();
+                    break;
+                case 3:
+                    handlePhase3();
+                    break;
+            }
+            
+            // Actualizar botón SÍ (solo texto)
+            updateYesButtonText();
+            
+            // Actualizar footer
+            updateFooterMessage();
+            
+            // Sonido
+            playNoSound();
+        }
+
+        // ============================================
+        // 📱 FASE 1: Primeros 3 clicks (normal)
+        // ============================================
+        function handlePhase1() {
+            // Cambiar texto
+            const messageIndex = Math.min(noClickCount - 1, CONFIG.mensajesFase1.length - 1);
+            noButtonText.textContent = CONFIG.mensajesFase1[messageIndex];
+            
+            // Cambiar tamaño
+            switch(noClickCount) {
+                case 1:
+                    noButton.classList.add('small');
+                    break;
+                case 2:
+                    noButton.classList.remove('small');
+                    noButton.classList.add('smaller');
+                    break;
+                case 3:
+                    noButton.classList.remove('smaller');
+                    noButton.classList.add('tiny');
+                    break;
+            }
+        }
+
+        // ============================================
+        // 🏃‍♂️ FASE 2: Clicks 4-10 (1 botón móvil)
+        // ============================================
+        function handlePhase2() {
+            // Ocultar botón original en el primer click de fase 2
+            if (noClickCount === 4) {
+                noButton.style.display = 'none';
+                
+                // Crear el botón móvil
+                createMobileNoButton();
+            }
+            
+            // Mover el botón móvil a nueva posición
+            if (mobileNoButton) {
+                moveMobileNoButton();
+                
+                // Cambiar texto ocasionalmente
+                if (noClickCount % 2 === 0) {
+                    const randomIndex = Math.floor(Math.random() * CONFIG.mensajesFase2.length);
+                    mobileNoButton.innerHTML = `<span>${CONFIG.mensajesFase2[randomIndex]}</span>`;
+                }
+            }
+        }
+
+        function createMobileNoButton() {
+            mobileNoButton = document.createElement('button');
+            mobileNoButton.className = 'btn-no-mobile';
+            mobileNoButton.innerHTML = `<span>${CONFIG.mensajesFase2[0]}</span>`;
+            
+            // Posicionar inicialmente
+            moveMobileNoButton();
+            
+            // Evento de clic
+            mobileNoButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleNoClick(e);
+            });
+            
+            document.body.appendChild(mobileNoButton);
+        }
+
+        function moveMobileNoButton() {
+            if (!mobileNoButton) return;
+            
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const buttonWidth = 160;
+            const buttonHeight = 60;
+            const yesRect = yesButton.getBoundingClientRect();
+            
+            let safeX, safeY;
+            let attempts = 0;
+            
+            do {
+                attempts++;
+                safeX = Math.random() * (windowWidth - buttonWidth - 40) + 20;
+                safeY = Math.random() * (windowHeight - buttonHeight - 40) + 20;
+                
+                // Evitar zona del botón SÍ
+                const isNearYes = 
+                    safeX + buttonWidth > yesRect.left - 100 &&
+                    safeX < yesRect.right + 100 &&
+                    safeY + buttonHeight > yesRect.top - 100 &&
+                    safeY < yesRect.bottom + 100;
+                
+                if (!isNearYes || attempts > 15) break;
+            } while (true);
+            
+            mobileNoButton.style.left = `${safeX}px`;
+            mobileNoButton.style.top = `${safeY}px`;
+            
+            // Color según clicks
+            const colors = ['#FF5722', '#E91E63', '#FF9800', '#F44336'];
+            const colorIndex = Math.min(Math.floor((noClickCount - 4) / 2), colors.length - 1);
+            mobileNoButton.style.background = `linear-gradient(135deg, ${colors[colorIndex]}, ${colors[colorIndex]}DD)`;
+        }
+
+        // ============================================
+        // 🤪 FASE 3: Clicks 11+ (locura total)
+        // ============================================
+        function handlePhase3() {
+            // En el primer click de fase 3, limpiar botón móvil
+            if (noClickCount === 11 && mobileNoButton) {
+                mobileNoButton.remove();
+                mobileNoButton = null;
+                
+                // Iniciar con 2-3 botones locos
+                const initialButtons = 2 + Math.floor(Math.random() * 2);
+                for (let i = 0; i < initialButtons; i++) {
+                    setTimeout(() => createCrazyButton(), i * 300);
+                }
+            }
+            
+            // Crear nuevo botón loco en cada click
+            createCrazyButton();
+            
+            // Crear botones extra según progresión
+            if (noClickCount >= 15 && noClickCount % 3 === 0) {
+                createCrazyButton();
+            }
+            
+            if (noClickCount >= 20 && noClickCount % 2 === 0) {
+                createCrazyButton();
+            }
+            
+            // Después de muchos clicks, crear más botones
+            if (noClickCount >= 30 && noClickCount % 1 === 0) {
+                const extraButtons = Math.min(Math.floor((noClickCount - 30) / 5), 3);
+                for (let i = 0; i < extraButtons; i++) {
+                    setTimeout(() => createCrazyButton(), i * 200);
+                }
+            }
+        }
+
+        function createCrazyButton() {
+            if (hasYesBeenClicked) return;
+            
+            const crazyButton = document.createElement('button');
+            crazyButton.className = 'btn-no-crazy';
+            
+            // Seleccionar mensaje aleatorio
+            const randomIndex = Math.floor(Math.random() * CONFIG.mensajesFase3.length);
+            crazyButton.innerHTML = `<span>${CONFIG.mensajesFase3[randomIndex]}</span>`;
+            
+            // Posicionar
+            positionCrazyButton(crazyButton);
+            
+            // Evento de clic
+            crazyButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleCrazyButtonClick(crazyButton);
+            });
+            
+            // Añadir efecto hover
+            crazyButton.addEventListener('mouseenter', () => {
+                crazyButton.style.transform = 'scale(1.1)';
+                crazyButton.style.boxShadow = '0 6px 20px rgba(0, 0, 0, 0.4)';
+            });
+            
+            crazyButton.addEventListener('mouseleave', () => {
+                crazyButton.style.transform = 'scale(1)';
+                crazyButton.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.3)';
+            });
+            
+            document.body.appendChild(crazyButton);
+            crazyButtons.push(crazyButton);
+            
+            // **IMPORTANTE: NO SE AUTO-REMUEVE - SE QUEDA HASTA QUE LO PRESIONEN**
+        }
+
+        function positionCrazyButton(button) {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const buttonWidth = 130;
+            const buttonHeight = 50;
+            
+            const safeX = Math.random() * (windowWidth - buttonWidth - 30) + 15;
+            const safeY = Math.random() * (windowHeight - buttonHeight - 30) + 15;
+            
+            button.style.left = `${safeX}px`;
+            button.style.top = `${safeY}px`;
+            
+            // Color aleatorio divertido
+            const colors = [
+                '#FF9800', '#FF5722', '#E91E63', '#9C27B0',
+                '#2196F3', '#00BCD4', '#4CAF50', '#FFC107',
+                '#CDDC39', '#FF4081', '#3F51B5', '#795548'
+            ];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            button.style.background = `linear-gradient(135deg, ${color}, ${color}DD)`;
+        }
+
+        function handleCrazyButtonClick(button) {
+            if (hasYesBeenClicked) return;
+            
+            // Incrementar contador
+            noClickCount++;
+            
+            // Remover este botón con animación
+            removeCrazyButtonWithAnimation(button);
+            
+            // Crear 1-3 botones nuevos (dependiendo de cuántos clicks)
+            const newButtonsCount = 1 + Math.min(Math.floor(noClickCount / 15), 2);
+            for (let i = 0; i < newButtonsCount; i++) {
+                setTimeout(() => createCrazyButton(), i * 150);
+            }
+            
+            // Actualizar SÍ (texto)
+            updateYesButtonText();
+            
+            // Actualizar footer
+            updateFooterMessage();
+            
+            // Sonido especial
+            playCrazySound();
+        }
+
+        function removeCrazyButtonWithAnimation(button) {
+            const index = crazyButtons.indexOf(button);
+            if (index > -1) {
+                // Animación de desaparición
+                button.style.opacity = '0';
+                button.style.transform = 'scale(0.5) rotate(180deg)';
+                button.style.transition = 'all 0.3s ease';
+                
+                setTimeout(() => {
+                    if (button.parentNode) {
+                        button.parentNode.removeChild(button);
+                    }
+                }, 300);
+                
+                crazyButtons.splice(index, 1);
+            }
+        }
+
+        // ============================================
+        // 💬 BOTÓN SÍ SOLO CAMBIA TEXTO
+        // ============================================
+        function updateYesButtonText() {
+            // Determinar qué texto mostrar según los clicks
+            let newSiMessageIndex;
+            
+            if (noClickCount >= 36) {
+                newSiMessageIndex = 9; // "¡ELÍGEME! 💖"
+            } else if (noClickCount >= 32) {
+                newSiMessageIndex = 8; // "¡SÍ o SÍ! 💘"
+            } else if (noClickCount >= 28) {
+                newSiMessageIndex = 7; // "¡Para siempre contigo! 💍"
+            } else if (noClickCount >= 24) {
+                newSiMessageIndex = 6; // "¡El destino nos une! 🌟"
+            } else if (noClickCount >= 20) {
+                newSiMessageIndex = 5; // "¡Mi vida eres tú! ✨"
+            } else if (noClickCount >= 16) {
+                newSiMessageIndex = 4; // "¡Eres mi todo! 💘"
+            } else if (noClickCount >= 12) {
+                newSiMessageIndex = 3; // "¡Te amo mucho! 💝"
+            } else if (noClickCount >= 8) {
+                newSiMessageIndex = 2; // "¡Por favor, SÍ! 💖"
+            } else if (noClickCount >= 4) {
+                newSiMessageIndex = 1; // "¡SÍ por favor! 💕"
+            } else {
+                newSiMessageIndex = 0; // "¡SÍ! 💖"
+            }
+            
+            // Cambiar texto solo si es diferente
+            if (newSiMessageIndex !== siMessageIndex) {
+                siMessageIndex = newSiMessageIndex;
+                yesButton.textContent = CONFIG.mensajesSi[siMessageIndex];
+                
+                // Pequeño efecto visual al cambiar texto
+                yesButton.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    yesButton.style.transform = 'scale(1)';
+                }, 150);
+            }
+        }
+
+        // ============================================
+        // 📝 MENSAJES DEL FOOTER
+        // ============================================
+        function updateFooterMessage() {
+            if (currentPhase === 1) {
+                if (noClickCount === 3) {
+                    footerMessage.innerHTML = "¡El botón NO se está achicando! Pronto comenzará a moverse... 🏃‍♂️";
+                    footerMessage.style.color = "#FF9800";
+                }
+            } 
+            else if (currentPhase === 2) {
+                const messages = [
+                    "¡El botón NO se volvió móvil! Intenta atraparlo 🎯",
+                    "¡Es rápido! Sigue intentando ⚡",
+                    "No se rinde fácil, pero tú tampoco 💪",
+                    "¡Persíguelo por toda la pantalla! 🏃‍♂️",
+                    "Cada vez se mueve más rápido 🚀",
+                    "¡Ja ja! Es escurridizo 😄",
+                    "¡Casi lo atrapas! Sigue así 🎯"
+                ];
+                
+                const msgIndex = Math.min(noClickCount - 4, messages.length - 1);
+                footerMessage.innerHTML = messages[msgIndex];
+                footerMessage.style.color = "#FF5722";
+            }
+            else if (currentPhase === 3) {
+                if (noClickCount < 15) {
+                    footerMessage.innerHTML = "¡COMIENZA LA LOCURA! Los botones NO se multiplican 😱";
+                    footerMessage.style.color = "#E91E63";
+                } else if (noClickCount < 25) {
+                    footerMessage.innerHTML = "¡JA JA JA! ¡Somos un ejército de botones NO! ⚔️";
+                    footerMessage.style.color = "#9C27B0";
+                } else if (noClickCount < 35) {
+                    footerMessage.innerHTML = "¡LOCURA TOTAL! Botones por TODOS LADOS 🌍";
+                    footerMessage.style.color = "#2196F3";
+                } else {
+                    footerMessage.innerHTML = "¡LOS BOTONES NO NUNCA SE RENDIRÁN! ¿Y tú? 💪";
+                    footerMessage.style.color = "#FFD700";
+                    footerMessage.style.fontWeight = 'bold';
+                }
+            }
+        }
+
+        // ============================================
+        // 🔊 SONIDOS
+        // ============================================
+        function playCelebrationSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(1046.50, audioContext.currentTime + 0.3);
+                
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log("Sonido no disponible");
+            }
+        }
+
+        function playNoSound() {
+            playCrazySound();
+        }
+
+        function playCrazySound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Sonido según la fase
+                let baseFreq;
+                if (currentPhase === 1) {
+                    baseFreq = 250 - (noClickCount * 10);
+                } else if (currentPhase === 2) {
+                    baseFreq = 300 + (noClickCount * 2);
+                } else {
+                    baseFreq = 200 + (Math.random() * 100);
+                }
+                
+                oscillator.frequency.setValueAtTime(baseFreq, audioContext.currentTime);
+                oscillator.frequency.setValueAtTime(baseFreq * 1.1, audioContext.currentTime + 0.1);
+                oscillator.frequency.setValueAtTime(baseFreq * 0.9, audioContext.currentTime + 0.2);
+                
+                oscillator.type = ['sine', 'square', 'sawtooth'][currentPhase - 1];
+                
+                gainNode.gain.setValueAtTime(0.12, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } catch (e) {
+                console.log("Sonido no disponible");
+            }
+        }
+
+        // ============================================
+        // 🧹 LIMPIAR TODO
+        // ============================================
+        function clearAllButtons() {
+            // Limpiar botón móvil
+            if (mobileNoButton && mobileNoButton.parentNode) {
+                mobileNoButton.parentNode.removeChild(mobileNoButton);
+                mobileNoButton = null;
+            }
+            
+            // Limpiar botones locos
+            crazyButtons.forEach(button => {
+                if (button.parentNode) {
+                    button.parentNode.removeChild(button);
+                }
+            });
+            crazyButtons = [];
+        }
+
+        // ============================================
+        // 🎬 INICIAR
+        // ============================================
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
